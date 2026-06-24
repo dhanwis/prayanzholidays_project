@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Category | PRAYANZ</title>
+
+  {% load static %}
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f4f8;
+      color: #1e293b;
+    }
+
+    /* Dashboard Layout */
+    .dashboard {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ========== SIDEBAR - DARK BLUE ========== */
+    .sidebar {
+      width: 280px;
+      background: #1e3a5f;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 100;
+      transition: all 0.3s ease;
+      box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar-brand {
+      padding: 2rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 1.5rem;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      background: #2dce89;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-icon i {
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    .brand-text h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .brand-text p {
+      font-size: 0.7rem;
+      opacity: 0.8;
+      margin: 0;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 0 1rem;
+    }
+
+    .nav-item {
+      list-style: none;
+      margin-bottom: 0.5rem;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0.8rem 1rem;
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-link i {
+      width: 22px;
+      font-size: 1rem;
+    }
+
+    .nav-link:hover {
+      background: rgba(45, 206, 137, 0.2);
+      color: #2dce89;
+      transform: translateX(5px);
+    }
+
+    .nav-link.active {
+      background: #2dce89;
+      color: #1e3a5f;
+      box-shadow: 0 4px 12px rgba(45, 206, 137, 0.3);
+    }
+
+    .nav-link.active i {
+      color: #1e3a5f;
+    }
+
+    .sidebar-footer {
+      padding: 1.2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1rem;
+    }
+
+    .user-avatar {
+      width: 45px;
+      height: 45px;
+      background: rgba(45, 206, 137, 0.2);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-avatar i {
+      font-size: 1.3rem;
+      color: #2dce89;
+    }
+
+    .user-details h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .user-details p {
+      font-size: 0.7rem;
+      opacity: 0.8;
+    }
+
+    .logout-btn {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.7rem;
+      border-radius: 12px;
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .logout-btn:hover {
+      background: #ef4444;
+      border-color: #ef4444;
+      transform: translateY(-2px);
+    }
+
+    /* ========== MAIN CONTENT ========== */
+    .main-content {
+      flex: 1;
+      margin-left: 280px;
+      padding: 1.8rem;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      background: white;
+      padding: 1rem 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      color: #1e3a5f;
+      cursor: pointer;
+    }
+
+    .page-title h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #1e3a5f;
+    }
+
+    .date-badge {
+      background: #e8f5e9;
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #2dce89;
+    }
+
+    /* Form Card */
+    .form-card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      max-width: 700px;
+    }
+
+    .form-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.8rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .form-header-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-header-icon i {
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    .form-header-text h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1e3a5f;
+      margin-bottom: 0.2rem;
+    }
+
+    .form-header-text p {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    /* Form Styles */
+    .category-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1e3a5f;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-group label i {
+      color: #fbbf24;
+      font-size: 0.8rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 0.8rem 1rem;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s ease;
+      background: #fefef8;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.1);
+      background: white;
+    }
+
+    .form-group input:hover,
+    .form-group textarea:hover,
+    .form-group select:hover {
+      border-color: #fbbf24;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .btn-update {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #1e3a5f;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-update:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+    }
+
+    .btn-cancel {
+      background: #f1f5f9;
+      color: #64748b;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-cancel:hover {
+      background: #e2e8f0;
+      transform: translateY(-2px);
+    }
+
+    /* Django Form Styles */
+    .category-form input[type="text"],
+    .category-form input[type="email"],
+    .category-form input[type="password"] {
+      width: 100%;
+    }
+
+    .errorlist {
+      color: #ef4444;
+      font-size: 0.75rem;
+      list-style: none;
+      margin-top: 0.3rem;
+    }
+
+    .helptext {
+      font-size: 0.7rem;
+      color: #64748b;
+      margin-top: 0.3rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.active {
+        transform: translateX(0);
+      }
+      .main-content {
+        margin-left: 0;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .form-card {
+        padding: 1.5rem;
+      }
+      .form-actions {
+        flex-direction: column;
+      }
+      .btn-update, .btn-cancel {
+        justify-content: center;
+      }
+    }
+
+    /* Category Image Upload Styling */
+.upload-area {
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  background: #f8fafc;
+  transition: all 0.3s ease;
+}
+
+.upload-area:hover {
+  border-color: #fbbf24;
+  background: #fffdf5;
+}
+
+.upload-icon {
+  font-size: 2rem;
+  color: #fbbf24;
+  margin-bottom: 8px;
+}
+
+.upload-status-text {
+  font-size: 0.9rem;
+  color: #1e3a5f;
+}
+
+.category-preview-img {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid #fbbf24;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+  </style>
+</head>
+<body>
+
+<div class="dashboard">
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">
+        <div class="brand-icon">
+          <i class="fas fa-compass"></i>
+        </div>
+        <div class="brand-text">
+          <h2>PRAYANZ</h2>
+          <p>Tour Management</p>
+        </div>
+      </div>
+    </div>
+
+   <ul class="sidebar-nav">
+      <li class="nav-item">
+        <a href="/prayanzAd/" class="nav-link active">
+          <i class="fas fa-chart-line"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/package_list/" class="nav-link">
+          <i class="fas fa-box"></i>
+          <span>Packages</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/categories/" class="nav-link">
+          <i class="fas fa-tags"></i>
+          <span>Categories</span>
+
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/gallery/" class="nav-link">
+          <i class="fas fa-images"></i>
+          <span>Gallery</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/blog/" class="nav-link">
+          <i class="fas fa-box"></i>
+          <span>Blog</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/destination_list/" class="nav-link">
+          <i class="fas fa-location-dot"></i>
+          <span>Destination</span>
+        </a>
+      </li>
+
+      <!--<li class="nav-item">-->
+      <!--  <a href="/days_list/" class="nav-link">-->
+      <!--    <i class="fas fa-box"></i>-->
+      <!--    <span>Days</span>-->
+      <!--  </a>-->
+      <!--</li>-->
+    </ul>
+
+    <div class="sidebar-footer">
+      {% if user.is_authenticated %}
+      <div class="user-info">
+        <div class="user-avatar">
+          <i class="fas fa-user-circle"></i>
+        </div>
+        <div class="user-details">
+          <h4>{{ user.username }}</h4>
+          <p>Administrator</p>
+        </div>
+      </div>
+      <form action="{% url 'logout' %}" method="POST">
+        {% csrf_token %}
+        <button type="submit" class="logout-btn">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </form>
+      {% else %}
+      <a href="/login/" style="text-decoration: none;">
+        <button class="logout-btn" style="background: #2dce89; color: #1e3a5f;">
+          <i class="fas fa-key"></i> Login
+        </button>
+      </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="top-bar">
+      <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="page-title">
+        <h2>Edit Category</h2>
+      </div>
+      <div class="date-badge">
+        <i class="far fa-calendar-alt"></i>
+        <script>
+          const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+          document.write(new Date().toLocaleDateString('en-US', options));
+        </script>
+      </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card">
+      <div class="form-header">
+        <div class="form-header-icon">
+          <i class="fas fa-edit"></i>
+        </div>
+        <div class="form-header-text">
+          <h3>Edit Category</h3>
+          <p>Update the category details below</p>
+        </div>
+      </div>
+
+      <form method="POST" class="category-form" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        {% for field in form %}
+        <div class="form-group">
+          <label for="{{ field.id_for_label }}">
+            <i class="fas fa-tag"></i>
+            {{ field.label }}
+          </label>
+                {% if field.name == "image" %}
+            <div class="upload-area" onclick="document.getElementById('{{ field.id_for_label }}').click();">
+              <div class="upload-icon">
+                <i class="fas fa-cloud-upload-alt"></i>
+              </div>
+              <h4 id="upload-status" class="upload-status-text">Click to change image</h4>
+              
+              <input type="file" name="{{ field.name }}" id="{{ field.id_for_label }}" 
+                    class="file-input" style="display: none;" accept="image/*" 
+                    onchange="previewCategoryImg(this)">
+            </div>
+
+            <div id="preview-box" style="display: block; margin-top: 15px;">
+              {% if category.image %}
+                <img id="category-preview" src="{{ category.image.url }}" class="category-preview-img">
+                <p id="current-label" style="font-size: 0.7rem; color: #64748b; margin-top: 5px;">Current Image</p>
+              {% else %}
+                <img id="category-preview" src="" class="category-preview-img" style="display: none;">
+              {% endif %}
+            </div>
+
+          {% else %}
+            {{ field }}
+          {% endif %}
+          {% if field.help_text %}
+            <div class="helptext">{{ field.help_text }}</div>
+          {% endif %}
+          {% if field.errors %}
+            <ul class="errorlist">
+              {% for error in field.errors %}
+                <li>{{ error }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+        {% endfor %}
+
+        <div class="form-actions">
+          <button type="submit" class="btn-update">
+            <i class="fas fa-save"></i> Update Category
+          </button>
+          <a href="/categories/" class="btn-cancel">
+            <i class="fas fa-times"></i> Cancel
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const sidebar = document.getElementById('sidebar');
+
+  if (menuToggle) {
+    menuToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('active');
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (window.innerWidth <= 768) {
+      if (sidebar && !sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+        sidebar.classList.remove('active');
+      }
+    }
+  });
+</script>
+
+<script>
+function previewCategoryImg(input) {
+    if (input.files && input.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            const previewImg = document.getElementById('category-preview');
+            const statusText = document.getElementById('upload-status');
+            const currentLabel = document.getElementById('current-label');
+
+            previewImg.src = e.target.result;
+            previewImg.style.display = 'block';
+            statusText.innerText = "New image selected!";
+            
+            if (currentLabel) {
+                currentLabel.innerText = "New Preview";
+                currentLabel.style.color = "#2dce89";
+            }
+        }
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+</script>
+
+<script>
+function toggleReorder() {
+    var dmcCheckbox = document.getElementById('dmc_checkbox');
+    var reorderField = document.getElementById('reorder_field');
+    
+    
+    var reorderContainer = reorderField.closest('p') || reorderField.closest('div');
+
+    if (dmcCheckbox.checked) {
+        reorderContainer.style.display = 'none'; 
+        reorderField.value = 0; 
+    } else {
+        reorderContainer.style.display = 'block'; 
+    }
+}
+
+
+window.onload = toggleReorder;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Photos | ExploreVista</title>
+
+  {% load static %}
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f4f8;
+      color: #1e293b;
+    }
+
+    /* Dashboard Layout */
+    .dashboard {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ========== SIDEBAR - DARK BLUE ========== */
+    .sidebar {
+      width: 280px;
+      background: #1e3a5f;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 100;
+      transition: all 0.3s ease;
+      box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar-brand {
+      padding: 2rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 1.5rem;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      background: #2dce89;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-icon i {
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    .brand-text h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .brand-text p {
+      font-size: 0.7rem;
+      opacity: 0.8;
+      margin: 0;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 0 1rem;
+    }
+
+    .nav-item {
+      list-style: none;
+      margin-bottom: 0.5rem;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0.8rem 1rem;
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-link i {
+      width: 22px;
+      font-size: 1rem;
+    }
+
+    .nav-link:hover {
+      background: rgba(45, 206, 137, 0.2);
+      color: #2dce89;
+      transform: translateX(5px);
+    }
+
+    .nav-link.active {
+      background: #2dce89;
+      color: #1e3a5f;
+      box-shadow: 0 4px 12px rgba(45, 206, 137, 0.3);
+    }
+
+    .nav-link.active i {
+      color: #1e3a5f;
+    }
+
+    .sidebar-footer {
+      padding: 1.2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1rem;
+    }
+
+    .user-avatar {
+      width: 45px;
+      height: 45px;
+      background: rgba(45, 206, 137, 0.2);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-avatar i {
+      font-size: 1.3rem;
+      color: #2dce89;
+    }
+
+    .user-details h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .user-details p {
+      font-size: 0.7rem;
+      opacity: 0.8;
+    }
+
+    .logout-btn {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.7rem;
+      border-radius: 12px;
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .logout-btn:hover {
+      background: #ef4444;
+      border-color: #ef4444;
+      transform: translateY(-2px);
+    }
+
+    /* ========== MAIN CONTENT ========== */
+    .main-content {
+      flex: 1;
+      margin-left: 280px;
+      padding: 1.8rem;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      background: white;
+      padding: 1rem 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      color: #1e3a5f;
+      cursor: pointer;
+    }
+
+    .page-title h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #1e3a5f;
+    }
+
+    .date-badge {
+      background: #e8f5e9;
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #2dce89;
+    }
+
+    /* Form Card */
+    .form-card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      max-width: 700px;
+    }
+
+    .form-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.8rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .form-header-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #2dce89, #27ae60);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-header-icon i {
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    .form-header-text h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1e3a5f;
+      margin-bottom: 0.2rem;
+    }
+
+    .form-header-text p {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    /* Upload Area */
+    .upload-area {
+      border: 2px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 1.5rem;
+      background: #f8fafc;
+    }
+
+    .upload-area:hover {
+      border-color: #2dce89;
+      background: #f0fdf4;
+    }
+
+    .upload-area.drag-over {
+      border-color: #2dce89;
+      background: #e8f5e9;
+      transform: scale(1.02);
+    }
+
+    .upload-icon {
+      font-size: 3rem;
+      color: #2dce89;
+      margin-bottom: 1rem;
+    }
+
+    .upload-area h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1e3a5f;
+      margin-bottom: 0.5rem;
+    }
+
+    .upload-area p {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    .file-input {
+      display: none;
+    }
+
+    /* File Preview */
+    .preview-section {
+      margin-top: 1.5rem;
+    }
+
+    .preview-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1e3a5f;
+      margin-bottom: 1rem;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      max-height: 300px;
+      overflow-y: auto;
+      padding: 0.5rem;
+    }
+
+    .preview-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background: white;
+    }
+
+    .preview-image {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+    }
+
+    .remove-preview {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: #ef4444;
+      color: white;
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .remove-preview:hover {
+      background: #dc2626;
+      transform: scale(1.1);
+    }
+
+    .file-name {
+      font-size: 0.65rem;
+      padding: 0.3rem;
+      text-align: center;
+      color: #64748b;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .btn-upload {
+      background: linear-gradient(135deg, #2dce89, #27ae60);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-upload:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(45, 206, 137, 0.3);
+    }
+
+    .btn-upload:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-cancel {
+      background: #f1f5f9;
+      color: #64748b;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-cancel:hover {
+      background: #e2e8f0;
+      transform: translateY(-2px);
+    }
+
+    /* Success Toast Notification */
+    .toast-notification {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #2dce89;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 1200;
+      transform: translateX(400px);
+      transition: transform 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .toast-notification.show {
+      transform: translateX(0);
+    }
+
+    .toast-notification.error {
+      background: #ef4444;
+    }
+
+    .toast-notification i {
+      font-size: 1.2rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.active {
+        transform: translateX(0);
+      }
+      .main-content {
+        margin-left: 0;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .form-card {
+        padding: 1.5rem;
+      }
+      .form-actions {
+        flex-direction: column;
+      }
+      .btn-upload, .btn-cancel {
+        justify-content: center;
+      }
+    }
+
+   /* name field style */
+  .form-group-custom {
+      margin-bottom: 1.5rem;
+  }
+
+  .form-group-custom label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1e3a5f;
+      margin-bottom: 0.5rem;
+      display: block;
+  }
+
+  .form-group-custom label i {
+      color: #2dce89;
+      margin-right: 5px;
+  }
+
+  .input-field-custom {
+      width: 100%;
+      padding: 1rem;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      background: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      outline: none;
+      color: #1e293b;
+  }
+
+  
+  .input-field-custom:focus {
+      border-color: #2dce89;
+      background: #f0fdf4;
+      box-shadow: 0 4px 12px rgba(45, 206, 137, 0.1);
+  }
+
+  .input-field-custom::placeholder {
+      color: #94a3b8;
+  }
+
+  /* name field */
+  </style>
+</head>
+<body>
+
+<div class="dashboard">
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">
+        <div class="brand-icon">
+          <i class="fas fa-compass"></i>
+        </div>
+        <div class="brand-text">
+          <h2>PRAYANZ</h2>
+          <p>Tour Management</p>
+        </div>
+      </div>
+    </div>
+
+  <ul class="sidebar-nav">
+      <li class="nav-item">
+        <a href="/prayanzAd/" class="nav-link active">
+          <i class="fas fa-chart-line"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/package_list/" class="nav-link">
+          <i class="fas fa-box"></i>
+          <span>Packages</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/categories/" class="nav-link">
+          <i class="fas fa-tags"></i>
+          <span>Categories</span>
+
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/gallery/" class="nav-link">
+          <i class="fas fa-images"></i>
+          <span>Gallery</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/blog/" class="nav-link">
+          <i class="fas fa-box"></i>
+          <span>Blog</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/destination_list/" class="nav-link">
+          <i class="fas fa-location-dot"></i>
+          <span>Destination</span>
+        </a>
+      </li>
+
+      <!--<li class="nav-item">-->
+      <!--  <a href="/days_list/" class="nav-link">-->
+      <!--    <i class="fas fa-box"></i>-->
+      <!--    <span>Days</span>-->
+      <!--  </a>-->
+      <!--</li>-->
+    </ul>
+
+    <div class="sidebar-footer">
+      {% if user.is_authenticated %}
+      <div class="user-info">
+        <div class="user-avatar">
+          <i class="fas fa-user-circle"></i>
+        </div>
+        <div class="user-details">
+          <h4>{{ user.username }}</h4>
+          <p>Administrator</p>
+        </div>
+      </div>
+      <form action="{% url 'logout' %}" method="POST" id="logoutForm">
+        {% csrf_token %}
+        <button type="button" class="logout-btn" onclick="showLogoutConfirm()">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </form>
+      {% else %}
+      <a href="/login/" style="text-decoration: none;">
+        <button class="logout-btn" style="background: #2dce89; color: #1e3a5f;">
+          <i class="fas fa-key"></i> Login
+        </button>
+      </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="top-bar">
+      <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="page-title">
+        <h2>Upload Photos</h2>
+      </div>
+      <div class="date-badge">
+        <i class="far fa-calendar-alt"></i>
+        <script>
+          const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+          document.write(new Date().toLocaleDateString('en-US', options));
+        </script>
+      </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card">
+      <div class="form-header">
+        <div class="form-header-icon">
+          <i class="fas fa-cloud-upload-alt"></i>
+        </div>
+        <div class="form-header-text">
+          <h3>Upload Gallery Photos</h3>
+          <p>Select multiple images to add to your gallery</p>
+        </div>
+      </div>
+
+      <form method="POST" enctype="multipart/form-data" id="uploadForm">
+        {% csrf_token %}
+
+          <div class="form-group-custom">
+        <label for="collectionName">
+            <i class="fas fa-signature"></i> Collection Name
+        </label>
+        <input type="text" 
+              name="name" 
+              id="collectionName" 
+              class="input-field-custom" 
+              placeholder="Enter Name (e.g. Thomas)" 
+              required>
+         </div>
+        
+        <!-- Drag and Drop Upload Area -->
+        <div class="upload-area" id="uploadArea">
+          <div class="upload-icon">
+            <i class="fas fa-cloud-upload-alt"></i>
+          </div>
+          
+          <h4> Click here to select files</p>
+          <input type="file" name="images" id="fileInput" multiple accept="image/*" class="file-input" >
+        </div>
+
+        <!-- File Preview Section -->
+        <div class="preview-section" id="previewSection" style="display: none;">
+          <div class="preview-title">
+            <i class="fas fa-images"></i> Selected Images (<span id="fileCount">0</span>)
+          </div>
+          <div class="preview-grid" id="previewGrid"></div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-upload" id="uploadBtn" disabled>
+            <i class="fas fa-upload"></i> Upload Photos
+          </button>
+          <a href="/gallery/" class="btn-cancel">
+            <i class="fas fa-arrow-left"></i> Back to Gallery
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Custom Logout Confirmation Modal -->
+<div id="logoutConfirmModal" class="confirm-modal" style="display: none;">
+  <div class="confirm-modal-content">
+    <div class="confirm-icon">
+      <i class="fas fa-sign-out-alt"></i>
+    </div>
+    <h3>Logout</h3>
+    <p>Are you sure you want to logout from your account?</p>
+    <div class="confirm-actions">
+      <button class="btn-confirm-no" onclick="closeLogoutConfirm()">Cancel</button>
+      <button class="btn-confirm-yes" id="confirmLogoutBtn">Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- Success Toast Notification -->
+<div id="successToast" class="toast-notification">
+  <i class="fas fa-check-circle"></i>
+  <span id="toastMessage">Photos uploaded successfully!</span>
+</div>
+
+<style>
+  /* Modal Styles for Logout */
+  .confirm-modal {
+    position: fixed;
+    z-index: 1100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .confirm-modal-content {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    animation: modalSlideIn 0.3s ease;
+  }
+
+  @keyframes modalSlideIn {
+    from {
+      transform: translateY(-50px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .confirm-icon {
+    width: 70px;
+    height: 70px;
+    background: #fee2e2;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem auto;
+  }
+
+  .confirm-icon i {
+    font-size: 2rem;
+    color: #ef4444;
+  }
+
+  .confirm-modal-content h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1e3a5f;
+    margin-bottom: 0.5rem;
+  }
+
+  .confirm-modal-content p {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-bottom: 1.5rem;
+  }
+
+  .confirm-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .btn-confirm-yes {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-confirm-yes:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+  }
+
+  .btn-confirm-no {
+    background: #e2e8f0;
+    color: #64748b;
+    border: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-confirm-no:hover {
+    background: #cbd5e1;
+    transform: translateY(-2px);
+  }
+</style>
+
+<script>
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const sidebar = document.getElementById('sidebar');
+
+  if (menuToggle) {
+    menuToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('active');
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (window.innerWidth <= 768) {
+      if (sidebar && !sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+        sidebar.classList.remove('active');
+      }
+    }
+  });
+
+  // File Upload Handling
+  const uploadArea = document.getElementById('uploadArea');
+  const fileInput = document.getElementById('fileInput');
+  const previewSection = document.getElementById('previewSection');
+  const previewGrid = document.getElementById('previewGrid');
+  const fileCountSpan = document.getElementById('fileCount');
+  const uploadBtn = document.getElementById('uploadBtn');
+  
+  let selectedFiles = [];
+
+  // Click to upload
+  uploadArea.addEventListener('click', () => {
+    fileInput.click();
+  });
+
+  // Drag and drop events
+  uploadArea.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadArea.classList.add('drag-over');
+  });
+
+  uploadArea.addEventListener('dragleave', () => {
+    uploadArea.classList.remove('drag-over');
+  });
+
+  uploadArea.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadArea.classList.remove('drag-over');
+    const files = Array.from(e.dataTransfer.files);
+    handleFiles(files);
+  });
+
+  // File input change
+  fileInput.addEventListener('change', (e) => {
+    const files = Array.from(e.target.files);
+    handleFiles(files);
+  });
+
+  function handleFiles(files) {
+    // Filter only images
+    const imageFiles = files.filter(file => file.type.startsWith('image/'));
+    
+    if (imageFiles.length === 0) {
+      showToast('Please select valid image files (JPG, PNG, GIF, etc.)', 'error');
+      return;
+    }
+
+    selectedFiles = [...selectedFiles, ...imageFiles];
+    updatePreview();
+  }
+
+  function updatePreview() {
+    if (selectedFiles.length > 0) {
+      previewSection.style.display = 'block';
+      fileCountSpan.textContent = selectedFiles.length;
+      uploadBtn.disabled = false;
+      
+      // Clear preview grid
+      previewGrid.innerHTML = '';
+      
+      // Add each file preview
+      selectedFiles.forEach((file, index) => {
+        const reader = new FileReader();
+        const previewItem = document.createElement('div');
+        previewItem.className = 'preview-item';
+        
+        reader.onload = function(e) {
+          previewItem.innerHTML = `
+            <img src="${e.target.result}" class="preview-image" alt="Preview">
+            <button class="remove-preview" onclick="removeFile(${index})">×</button>
+            <div class="file-name" title="${file.name}">${file.name.substring(0, 15)}${file.name.length > 15 ? '...' : ''}</div>
+          `;
+        };
+        reader.readAsDataURL(file);
+        previewGrid.appendChild(previewItem);
+      });
+    } else {
+      previewSection.style.display = 'none';
+      uploadBtn.disabled = true;
+    }
+  }
+
+  function removeFile(index) {
+    selectedFiles.splice(index, 1);
+    updatePreview();
+    
+    // Reset file input
+    const dt = new DataTransfer();
+    selectedFiles.forEach(file => dt.items.add(file));
+    fileInput.files = dt.files;
+  }
+
+  // Form submission with validation
+  document.getElementById('uploadForm').addEventListener('submit', (e) => {
+    if (selectedFiles.length === 0) {
+      e.preventDefault();
+      showToast('Please select at least one photo to upload', 'error');
+      return;
+    }
+    
+    // Show uploading toast
+    showToast('Uploading photos... Please wait', 'info');
+  });
+
+  // Toast Notification
+  function showToast(message, type = 'success') {
+    const toast = document.getElementById('successToast');
+    const toastMessage = document.getElementById('toastMessage');
+    toastMessage.textContent = message;
+    
+    toast.classList.remove('error');
+    if (type === 'error') {
+      toast.classList.add('error');
+    } else {
+      toast.classList.remove('error');
+    }
+    
+    toast.classList.add('show');
+    
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3000);
+  }
+
+  // Logout Confirmation
+  function showLogoutConfirm() {
+    const modal = document.getElementById('logoutConfirmModal');
+    modal.style.display = 'flex';
+  }
+
+  function closeLogoutConfirm() {
+    const modal = document.getElementById('logoutConfirmModal');
+    modal.style.display = 'none';
+  }
+
+  document.getElementById('confirmLogoutBtn')?.addEventListener('click', function() {
+    document.getElementById('logoutForm').submit();
+  });
+
+  // Show success message if coming from redirect
+  {% if messages %}
+    {% for message in messages %}
+      showToast('{{ message }}');
+    {% endfor %}
+  {% endif %}
+
+  // Close modals with Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeLogoutConfirm();
+    }
+  });
+</script>
+
+</body>
+</html>

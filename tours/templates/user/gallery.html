@@ -1,0 +1,175 @@
+ {% extends 'user/base.html' %}
+ {% load static %}
+<head>
+  
+     {% block title %}
+       <title> Gallery Page</title>
+    {% endblock %}
+   
+</head>
+    {% block content %}
+    <!-- scroll top -->
+    <div class="circle-container">
+        <svg class="circle-progress svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </div>
+    
+   <!-- Login Modal (unchanged) -->
+    <div class="modal login-modal" id="user-login" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-clode-btn" data-bs-dismiss="modal"></div>
+                <div class="modal-header">
+                    <img src="{% static 'assets/image/card-img/login-modal-header-img.jpg'%}" alt="" />
+                </div>
+                <div class="modal-body">
+                    <div class="login-registration-form">
+                        <div class="form-title">
+                            <h2>Sign in to continue</h2>
+                            <p>Enter your email address for Login.</p>
+                        </div>
+                        <form>
+                            <div class="form-inner mb-20">
+                                <input type="text" placeholder="User name or Email *" />
+                            </div>
+                            <div class="form-inner mb-20">
+                                <input type="password" placeholder="Type your password*" id="password" class="form-control"/>
+                                <i class="toggle-password bi bi-eye-slash"></i>
+                            </div>
+                            <button type="submit" class="login-btn mb-25">Sign In</button>
+                            <div class="divider">
+                                <span>or</span>
+                            </div>
+                            <a href="#" class="google-login-btn">
+                                <div class="icon">
+                                    <img src="{% static 'assets/image/svg/google-icon.svg'%}" alt="" />
+                                </div>
+                                Sign in with Google
+                            </a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+<div class="row pt-19 pb-30">
+                        <div class="col-lg-12 wow animate fadeInUp" data-wow-delay="200ms" data-wow-duration="1500ms">
+                            <div class="section-title text-center">
+                                <div class="sub-title-tag two">
+                                    <svg class="bg-shape" xmlns="http://www.w3.org/2000/svg" width="186" height="54"
+                                        viewBox="0 0 186 54" fill="none">
+                                        <mask style="mask-type: alpha" maskUnits="userSpaceOnUse" x="0" y="0"
+                                            width="186" height="54">
+                                            <rect width="185.478" height="54" fill="#D9D9D9" />
+                                        </mask>
+                                        <g mask="url(#mask0_1_2883)">
+                                            <path
+                                                d="M109.596 53.0322C130.005 51.7787 148.474 48.6548 162.384 44.0397C178.876 38.5671 187.062 31.6134 185.432 24.4595C185.072 22.8783 184.242 21.335 182.967 19.8422C182.753 19.8751 182.504 19.8818 182.217 19.8594C181.946 19.8384 181.678 19.9175 181.403 19.9176C180.757 19.9177 180.471 19.6308 180.691 19.2267C180.848 18.937 181.025 18.6521 181.14 18.3511C181.176 18.2547 181.235 18.1928 181.304 18.1498C178.626 15.7398 174.742 13.4833 169.756 11.437C169.727 11.5906 169.697 11.744 169.654 11.8941C169.624 11.9961 169.452 12.1363 169.336 12.1312C169.201 12.1253 168.992 11.9937 168.926 11.8893C168.731 11.5849 168.577 11.2635 168.382 10.8887C164.414 9.35187 159.806 7.94206 154.602 6.6841C154.52 6.78827 154.439 6.89334 154.351 6.99494C154.329 7.02115 154.24 7.02769 154.182 7.02295C153.721 6.98517 153.258 6.94263 152.758 6.89803C152.806 6.68556 152.85 6.48851 152.896 6.28732C134.606 2.08444 111.38 0.158578 87.3324 0.871095C84.4213 0.957247 81.5421 1.08376 78.6966 1.24348C78.945 1.66756 78.8993 1.87576 78.4134 2.0261C78.027 2.14537 77.8477 2.33987 77.6545 2.58204C77.5971 2.65406 77.5263 2.72083 77.4639 2.79097C80.8158 2.58495 84.216 2.42431 87.6636 2.32193C107.062 1.74735 125.901 2.90282 141.979 5.59284C142.015 5.50352 142.07 5.41618 142.153 5.33248C142.567 5.42162 142.925 5.48514 143.272 5.58002C143.391 5.61273 143.53 5.71181 143.573 5.79617C143.586 5.82218 143.589 5.84711 143.599 5.87283C146.999 6.47064 150.278 7.13364 153.396 7.86978C155.942 8.47142 158.325 9.11089 160.572 9.77777C160.647 9.66777 160.868 9.58671 161.04 9.51962C161.259 9.435 161.512 9.38727 161.809 9.30838C161.874 9.61617 162.066 9.87776 162.64 9.87497C162.767 9.87465 162.981 10.0066 163.049 10.1059C163.152 10.2586 163.185 10.4225 163.17 10.5811C163.956 10.8363 164.732 11.0935 165.475 11.3565C176.039 15.1008 182.288 19.6404 183.4 24.5185C184.365 28.7605 181.379 32.9788 174.845 36.8448C174.781 37.1347 174.682 37.4176 174.617 37.7072C174.488 38.2847 174.194 38.4016 173.381 38.1859C173.231 38.1459 173.05 38.0547 172.873 37.9443C169.695 39.6173 165.84 41.2156 161.332 42.7112C158.46 43.664 155.383 44.5499 152.139 45.3707C152.192 45.4178 152.238 45.4679 152.26 45.5211C152.32 45.6642 152.332 45.8141 152.376 46.0083C152.166 46.1058 151.913 46.2229 151.519 46.4063C151.365 46.0664 151.255 45.8402 151.163 45.6138C148.518 46.2651 145.754 46.8695 142.898 47.4302C142.786 47.6009 142.609 47.734 142.179 47.7075C142.228 47.6484 142.275 47.595 142.322 47.543C129.481 50.0255 114.676 51.5884 98.9897 52.0529C92.2108 52.2536 85.5058 52.2362 78.9569 52.0235C78.7766 52.5242 78.5703 53.0152 78.1916 53.443C85.0925 53.6875 92.1677 53.7153 99.3204 53.5031C102.642 53.4049 105.92 53.2535 109.156 53.0593C108.996 52.8248 109.158 52.7599 109.768 52.538C109.7 52.7335 109.647 52.8867 109.596 53.0322ZM106.991 1.76518C106.901 1.46511 106.912 1.24809 107.392 1.13385C107.527 1.4626 107.501 1.67517 106.991 1.76518ZM133.141 49.1713C133.14 49.5963 132.926 49.9481 133.769 50.126C133.342 50.2503 133.127 50.2632 132.955 50.0802C132.731 49.8429 132.781 49.4536 133.141 49.1713Z"
+                                                fill="#4DA627" />
+                                            <path opacity="0.5"
+                                                d="M77.1514 52.5697C77.0847 52.341 77.0605 52.1379 77.0991 51.9639C60.959 51.3423 45.8651 49.4845 33.2554 46.5067C25.4209 44.656 18.9732 42.4795 14.0779 40.0692C13.9726 40.1004 13.8613 40.1408 13.7095 40.1879C13.6929 40.0761 13.6837 39.9702 13.683 39.8693C7.65736 36.8345 4.06807 33.4373 3.25258 29.8571C1.88361 23.8454 8.4519 17.8824 21.8119 12.9007C21.6041 12.7881 21.4123 12.6842 21.2299 12.585C21.3235 12.526 21.4027 12.4254 21.5133 12.4154C21.9877 12.3725 22.2894 12.4908 22.3125 12.7133C23.2813 12.3587 24.2824 12.0084 25.3199 11.6642C30.0754 10.0861 35.3852 8.68871 41.1198 7.47857C41.1195 7.46096 41.1266 7.44919 41.1252 7.4302C41.1334 7.44612 41.1376 7.45819 41.1446 7.47322C41.8029 7.33451 42.468 7.19928 43.1372 7.06571C43.1519 6.97936 43.1831 6.88766 43.2347 6.79161C43.5042 6.29206 43.6856 6.2317 44.4393 6.39247C44.4264 6.53401 44.414 6.67624 44.4018 6.81798C54.1229 4.94195 64.9703 3.59793 76.4726 2.85425C76.6108 2.76798 76.7053 2.64302 76.7352 2.44203C76.7704 2.20909 77.2723 2.05925 77.355 1.82056C77.4623 1.50917 77.6551 1.42397 78.0895 1.4228C78.2409 1.42217 78.3766 1.33412 78.5153 1.25288C72.2806 1.60687 66.2232 2.13638 60.4106 2.82846C60.3858 2.86061 60.372 2.90778 60.3321 2.92104C60.3006 2.93113 60.2363 2.8995 60.1857 2.88635C60.1874 2.87587 60.1897 2.86608 60.1921 2.85579C46.523 4.49406 34.2255 7.03281 24.2677 10.3367C14.1676 13.6881 7.18943 17.5955 3.66614 21.7636C3.76561 21.7676 3.85529 21.782 3.90081 21.8162C4.02004 21.9054 4.08998 22.1526 4.00535 22.2238C3.79601 22.4003 3.48629 22.5157 3.2586 22.6341C3.151 22.6241 3.06341 22.6229 2.99003 22.6183C1.26706 24.992 0.654977 27.4425 1.21834 29.9168C2.45228 35.3337 9.18416 40.3056 20.5202 44.3234C20.5649 44.3394 20.6132 44.3541 20.6571 44.3698C20.7311 44.3214 20.822 44.2836 20.8758 44.2927C21.0537 44.3233 21.3217 44.4451 21.3621 44.5497C21.3706 44.5711 21.3749 44.5931 21.3827 44.6144C24.8061 45.79 28.6137 46.8851 32.8171 47.8778C45.4693 50.8667 60.5681 52.7449 76.7038 53.3943C76.6616 53.3577 76.6262 53.3285 76.58 53.2837C77.2782 53.2121 77.2343 52.8538 77.1514 52.5697ZM70.3363 2.34711C70.4144 2.32118 70.6408 2.36604 70.6474 2.38809C70.6751 2.48205 70.6818 2.65573 70.631 2.66385C70.3712 2.70575 70.0911 2.70491 69.818 2.71911C69.7992 2.68063 69.7811 2.64237 69.7621 2.60439C69.9522 2.51573 70.131 2.41471 70.3363 2.34711ZM56.7341 3.80317C56.7458 3.79812 56.7577 3.79257 56.7701 3.78772C56.9503 3.46158 56.9706 3.45723 57.6206 3.41971C57.2485 3.58061 57.0061 3.6852 56.7701 3.78772C56.7645 3.79771 56.7602 3.80474 56.7544 3.81523L56.7557 3.81612C56.7462 3.82997 56.736 3.84362 56.7257 3.85727C56.7102 3.96034 56.6954 4.0636 56.6798 4.16666C56.6302 4.15322 56.5812 4.13998 56.5316 4.12654C56.5968 4.03691 56.662 3.94729 56.7257 3.85727C56.7287 3.83947 56.7311 3.82097 56.7341 3.80317ZM50.5868 4.87699C50.6734 4.99784 50.8417 5.13262 50.8243 5.23628C50.8032 5.35973 50.6212 5.4566 50.3955 5.67464C50.358 5.38207 50.303 5.24677 50.3375 5.13243C50.3671 5.0348 50.4997 4.96069 50.5868 4.87699ZM31.2457 9.12982C31.4041 9.43759 31.2757 9.57687 30.9 9.66676C30.734 9.37006 30.9539 9.26538 31.2457 9.12982ZM20.2252 12.5156C20.4153 12.7121 20.5924 12.8207 20.5832 12.9036C20.57 13.021 20.42 13.1189 20.3279 13.2253C20.2011 13.139 19.9792 13.0499 19.9701 12.9665C19.9557 12.8449 20.0939 12.7279 20.2252 12.5156ZM10.9288 17.4971C11.0585 17.6274 11.1592 17.7061 11.2124 17.7949C11.2304 17.825 11.1253 17.8825 11.0769 17.9274C10.9842 17.8509 10.8758 17.7794 10.8081 17.6948C10.7851 17.665 10.8616 17.602 10.9288 17.4971ZM6.82228 18.9563C7.34634 18.8426 7.87579 18.8239 8.46727 19.216C8.06644 19.3391 7.78583 19.4503 7.47645 19.5094C7.29971 19.5437 7.0585 19.5282 6.88109 19.4698C6.74379 19.4244 6.60338 19.2802 6.57272 19.1734C6.55296 19.1046 6.70397 18.9818 6.82228 18.9563ZM10.8444 39.6483C10.8098 39.6603 10.7141 39.5977 10.586 39.5433C10.6959 39.4652 10.7689 39.4133 10.8412 39.3612C10.8926 39.4112 10.986 39.4655 10.9846 39.51C10.983 39.5632 10.9128 39.6246 10.8444 39.6483ZM72.0003 52.3599C72.0123 52.2986 72.0169 52.1843 72.0386 52.1847C72.2138 52.1873 72.3922 52.2104 72.5689 52.2275C72.5621 52.3001 72.556 52.3729 72.5493 52.4455C72.3666 52.4169 72.1839 52.3883 72.0003 52.3599Z"
+                                                fill="#4DA627" />
+                                        </g>
+                                    </svg>
+                                    <span >Gallery</span>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+    <!--Package Grid section start (Gallery view) -->
+    <div class="package-grid-section mb-120">
+        <div class="container">
+            <div class="row pb-50 g-4">
+                <!-- Card 1 - Bali -->
+                 {%  for gallery in galleries %}
+                <div class="col-lg-4 col-md-6 wow animate fadeInLeft" data-wow-delay="200ms" data-wow-duration="1500ms">
+                    <div class="package-card">
+                        <div class="package-card-img-wrap">
+                            <a href="javascript:void(0);" class="card-img gallery-trigger" data-img-src="{{gallery.image.url}}">
+                                <img src="{{gallery.image.url}}" alt="Bali Bliss Gallery" style="height: 220px;" />
+                            </a>
+                        </div>
+                        <div class="package-card-content">
+                            <div class="card-content-top">
+                                <h5><a href="javascript:void(0);" class="gallery-trigger" data-img-src="{{gallery.image.url}}">{{gallery.name}}</a></h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+             
+            </div>
+        
+        </div>
+    </div>
+    <!--  Main jQuery  -->
+      <!-- Scripts -->
+    <script src="{% static 'assets/js/jquery-3.7.1.min.js'%}"></script>
+    <script src="{% static 'assets/js/popper.min.js'%}"></script>
+    <script src="{% static 'assets/js/bootstrap.min.js'%}"></script>
+    <script src="{% static 'assets/js/jquery.counterup.min.js'%}"></script>
+    <script src="{% static 'assets/js/waypoints.min.js'%}"></script>
+    <script src="{% static 'assets/js/swiper-bundle.min.js'%}"></script>
+    <script src="{% static 'assets/js/jquery.fancybox.min.js'%}"></script>
+    <script src="{% static 'assets/js/jquery.nice-select.min.js'%}"></script>
+    <script src="{% static 'assets/js/moment.min.js'%}"></script>
+    <script src="{% static 'assets/js/daterangepicker.min.js'%}"></script>
+    <script src="{% static 'assets/js/select2.min.js'%}"></script>
+    <script src="{% static 'assets/js/wow.min.js'%}"></script>
+    <script src="{% static 'assets/js/gsap.min.js'%}"></script>
+    <script src="{% static 'assets/js/main.js'%}"></script>
+    
+    
+    
+    <!-- Custom Gallery Popup Script -->
+    <script>
+        (function($) {
+            "use strict";
+            $(document).ready(function() {
+                // Function to open fancybox with given image source
+                function openImagePopup(imgSrc) {
+                    if (!imgSrc) return;
+                    $.fancybox.open({
+                        src: imgSrc,
+                        type: 'image',
+                        opts: {
+    caption: function(instance, item) {
+        return $(this).find('img').attr('alt') || 'Gallery Image';
+    },
+    protect: true,
+    animationEffect: "zoom",
+    loop: true,
+    width: "1000px",
+    height: "0%",
+    autoDimensions: false,   // prevents auto‑resizing to original image size
+    fitToView: false         // prevents scaling down to fit
+}
+                    });
+                }
+
+                // Attach click event to all gallery triggers (both image links and title links)
+                $('.gallery-trigger').on('click', function(e) {
+                    e.preventDefault();
+                    var imgSrc = $(this).data('img-src');
+                    if (imgSrc) {
+                        openImagePopup(imgSrc);
+                    }
+                });
+
+                // Also make the whole package-card clickable to open the popup (optional)
+                $('.package-card').on('click', function(e) {
+                    // Prevent if clicked on any interactive element that already has its own handler (like a link)
+                    if ($(e.target).closest('a, button, .gallery-trigger').length) return;
+                    var imgSrc = $(this).find('.gallery-trigger').data('img-src');
+                    if (imgSrc) {
+                        openImagePopup(imgSrc);
+                    }
+                });
+                $('.package-card').css('cursor', 'pointer');
+            });
+        })(jQuery);
+    </script>
+{% endblock %}

@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Blog Post | ExploreVista</title>
+
+  {% load static %}
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+ <script src="https://cdn.ckeditor.com/ckeditor5/41.0.0/super-build/ckeditor.js"></script>
+  <style>
+  
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f4f8;
+      color: #1e293b;
+    }
+
+    /* Dashboard Layout */
+    .dashboard {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ========== SIDEBAR - DARK BLUE ========== */
+    .sidebar {
+      width: 280px;
+      background: #1e3a5f;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 100;
+      transition: all 0.3s ease;
+      box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar-brand {
+      padding: 2rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 1.5rem;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      background: #2dce89;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-icon i {
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    .brand-text h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .brand-text p {
+      font-size: 0.7rem;
+      opacity: 0.8;
+      margin: 0;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 0 1rem;
+    }
+
+    .nav-item {
+      list-style: none;
+      margin-bottom: 0.5rem;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0.8rem 1rem;
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-link i {
+      width: 22px;
+      font-size: 1rem;
+    }
+
+    .nav-link:hover {
+      background: rgba(45, 206, 137, 0.2);
+      color: #2dce89;
+      transform: translateX(5px);
+    }
+
+    .nav-link.active {
+      background: #2dce89;
+      color: #1e3a5f;
+      box-shadow: 0 4px 12px rgba(45, 206, 137, 0.3);
+    }
+
+    .nav-link.active i {
+      color: #1e3a5f;
+    }
+
+    /* ========== MAIN CONTENT ========== */
+    .main-content {
+      flex: 1;
+      margin-left: 280px;
+      padding: 1.8rem;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      background: white;
+      padding: 1rem 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      color: #1e3a5f;
+      cursor: pointer;
+    }
+
+    .page-title h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #1e3a5f;
+    }
+
+    .date-badge {
+      background: #e8f5e9;
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #2dce89;
+    }
+
+    /* Form Card */
+    .form-card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      max-width: 800px;
+    }
+
+    .form-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.8rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .form-header-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #2dce89, #27ae60);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-header-icon i {
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    .form-header-text h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1e3a5f;
+      margin-bottom: 0.2rem;
+    }
+
+    .form-header-text p {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    /* Form Styles */
+    .blog-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1e3a5f;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-group label i {
+      color: #2dce89;
+      font-size: 0.8rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 0.8rem 1rem;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #2dce89;
+      box-shadow: 0 0 0 3px rgba(45, 206, 137, 0.1);
+    }
+
+    .form-group input:hover,
+    .form-group textarea:hover,
+    .form-group select:hover {
+      border-color: #2dce89;
+    }
+
+    /* File Input Styling */
+    .form-group input[type="file"] {
+      padding: 0.6rem;
+      background: #f8fafc;
+    }
+
+    .form-group input[type="file"]::-webkit-file-upload-button {
+      background: #2dce89;
+      color: white;
+      border: none;
+      padding: 0.4rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-right: 1rem;
+      font-weight: 500;
+    }
+
+    .form-group input[type="file"]::-webkit-file-upload-button:hover {
+      background: #27ae60;
+    }
+
+    /* Image Preview */
+    .image-preview {
+      margin-top: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .preview-img {
+      max-width: 200px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .remove-preview {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: #ef4444;
+      color: white;
+      border: none;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Form Actions */
+    .form-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #2dce89, #27ae60);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(45, 206, 137, 0.3);
+    }
+
+    .btn-cancel {
+      background: #f1f5f9;
+      color: #64748b;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-cancel:hover {
+      background: #e2e8f0;
+      transform: translateY(-2px);
+    }
+
+    /* Toast Notification */
+    .toast-notification {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #2dce89;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 1200;
+      transform: translateX(400px);
+      transition: transform 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .toast-notification.show {
+      transform: translateX(0);
+    }
+
+    .toast-notification.error {
+      background: #ef4444;
+    }
+
+    .toast-notification i {
+      font-size: 1.2rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.active {
+        transform: translateX(0);
+      }
+      .main-content {
+        margin-left: 0;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .form-card {
+        padding: 1.5rem;
+      }
+      .form-actions {
+        flex-direction: column;
+      }
+      .btn-submit, .btn-cancel {
+        justify-content: center;
+      }
+    }
+
+    
+  </style>
+</head>
+<body>
+
+<div class="dashboard">
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">
+        <div class="brand-icon">
+          <i class="fas fa-compass"></i>
+        </div>
+        <div class="brand-text">
+          <h2>ExploreVista</h2>
+          <p>Travel Blog</p>
+        </div>
+      </div>
+    </div>
+
+   <ul class="sidebar-nav">
+      <li class="nav-item">
+        <a href="/prayanzAd/" class="nav-link active">
+          <i class="fas fa-chart-line"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/package_list/" class="nav-link">
+          <i class="fas fa-box"></i>
+          <span>Packages</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/categories/" class="nav-link">
+          <i class="fas fa-tags"></i>
+          <span>Categories</span>
+
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/gallery/" class="nav-link">
+          <i class="fas fa-images"></i>
+          <span>Gallery</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/blog/" class="nav-link">
+          <i class="fas fa-box"></i>
+          <span>Blog</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/destination_list/" class="nav-link">
+          <i class="fas fa-location-dot"></i>
+          <span>Destination</span>
+        </a>
+      </li>
+
+      <!--<li class="nav-item">-->
+      <!--  <a href="/days_list/" class="nav-link">-->
+      <!--    <i class="fas fa-box"></i>-->
+      <!--    <span>Days</span>-->
+      <!--  </a>-->
+      <!--</li>-->
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="top-bar">
+      <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="page-title">
+        <h2>Add Blog Post</h2>
+      </div>
+      <div class="date-badge">
+        <i class="far fa-calendar-alt"></i>
+        <script>
+          const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+          document.write(new Date().toLocaleDateString('en-US', options));
+        </script>
+      </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card">
+      <div class="form-header">
+        <div class="form-header-icon">
+          <i class="fas fa-pen-fancy"></i>
+        </div>
+        <div class="form-header-text">
+          <h3>Create New Blog Post</h3>
+          <p>Share your travel experiences with your audience</p>
+        </div>
+      </div>
+
+      <form class="blog-form" id="blogForm" enctype="multipart/form-data" method="post">
+        {% csrf_token %}
+        <!-- Title Field -->
+        <div class="form-group">
+          <label for="title">
+            <i class="fas fa-heading"></i> Blog Title
+          </label>
+          <input type="text" id="title" name="title" placeholder="Enter an engaging title..." required>
+        </div>
+
+        <!-- Image Field -->
+        <div class="form-group">
+          <label for="image">
+            <i class="fas fa-image"></i> Featured Image
+          </label>
+          <input type="file" id="image" name="image" accept="image/*" onchange="previewImage(this)">
+          <div id="imagePreview" class="image-preview"></div>
+        </div>
+
+        <!-- Description Field -->
+        <div class="form-group">
+          <label for="description">
+            <i class="fas fa-align-left"></i> Description
+          </label>
+          <textarea id="description" name="description" rows="6" placeholder="Write your blog content here..."></textarea>
+        </div>
+
+       
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+          <button type="submit" class="btn-submit">
+            <i class="fas fa-save"></i> Publish Blog
+          </button>
+         <a href="{% url 'blog' %}" class="btn-cancel">
+        <i class="fas fa-times"></i> Cancel
+      </a>
+         
+        </div>
+
+       
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="successToast" class="toast-notification">
+  <i class="fas fa-check-circle"></i>
+  <span id="toastMessage">Blog post published successfully!</span>
+</div>
+
+
+
+<script>
+  // 1. MOBILE MENU TOGGLE
+  const menuToggle = document.getElementById('menuToggle');
+  const sidebar = document.getElementById('sidebar');
+  if (menuToggle) {
+    menuToggle.addEventListener('click', () => { sidebar.classList.toggle('active'); });
+  }
+
+  // 2. IMAGE PREVIEW
+  function previewImage(input) {
+    const previewDiv = document.getElementById('imagePreview');
+    previewDiv.innerHTML = '';
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        previewDiv.innerHTML = `<img src="${e.target.result}" class="preview-img" style="max-width:200px; border-radius:12px; border:1px solid #e2e8f0;">
+                                <button type="button" class="remove-preview" onclick="removeImage()"><i class="fas fa-times"></i></button>`;
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+  function removeImage() {
+    document.getElementById('image').value = '';
+    document.getElementById('imagePreview').innerHTML = '';
+  }
+
+  // 3. TOAST NOTIFICATION
+  function showToast(message, type = 'success') {
+    const toast = document.getElementById('successToast');
+    const toastMessage = document.getElementById('toastMessage');
+    toastMessage.textContent = message;
+    toast.classList.toggle('error', type === 'error');
+    toast.classList.add('show');
+    setTimeout(() => { toast.classList.remove('show'); }, 3000);
+  }
+
+  // 4. CKEDITOR INITIALIZATION (With Font, Size & Image)
+  let blogEditor;
+
+  function initEditor() {
+    const loader = window.CKEDITOR || window.CKEditor5;
+    if (!loader) return;
+
+    loader.ClassicEditor
+      .create(document.querySelector('#description'), {
+        removePlugins: [
+            'WProofreader', 'ExportPdf', 'ExportWord', 'AIAssistant', 'CKBox', 'CKFinder', 'EasyImage',
+            'RealTimeCollaborativeComments', 'RealTimeCollaborativeTrackChanges',
+            'RealTimeCollaborativeRevisionHistory', 'PresenceList', 'Comments',
+            'TrackChanges', 'TrackChangesData', 'RevisionHistory', 'Pagination',
+            'W3C_Suggest', 'SlashCommand', 'Template', 'DocumentOutline',
+            'FormatPainter', 'TableOfContents', 'PasteFromOfficeEnhanced', 'CaseChange'
+        ],
+        toolbar: {
+          items: [
+            'undo', 'redo', '|',
+            'heading', '|',
+            'fontFamily', 'fontSize','horizontalLine', 'fontColor', 'fontBackgroundColor', '|',
+            'bold', 'italic', 'underline', 'strikethrough', '|',
+            'bulletedList', 'numberedList','link', '|',
+            'alignment', '|',
+            'sourceEditing', '|'
+            
+            
+          ]
+        },
+        fontSize: {
+        options: [
+            8, 9, 10, 12, 14, 'default', 18, 20, 22, 24, 28, 36, 48, 72
+        ],
+        // supportAllValues: true 
+        }
+      })
+      .then(editor => {
+        blogEditor = editor;
+        editor.editing.view.change(writer => {
+          writer.setStyle('min-height', '300px', editor.editing.view.document.getRoot());
+        });
+      })
+      .catch(error => { console.error(error); });
+  }
+
+  window.addEventListener('load', initEditor);
+
+  // 5. FORM SUBMISSION (നിന്റെ IF കണ്ടീഷൻ തിരിച്ചു വെച്ചിട്ടുണ്ട്!)
+  document.getElementById('blogForm').addEventListener('submit', function(e) {
+    // Editor-ലെ ഡാറ്റ മാറ്റുന്നു
+    if (blogEditor) {
+        document.querySelector('#description').value = blogEditor.getData();
+    }
+
+    const title = document.getElementById('title').value;
+    const image = document.getElementById('image').files[0];
+    const description = document.getElementById('description').value;
+
+    // ഇതാ നിന്റെ കണ്ടീഷൻ:
+    if (!title || !image || !description) {
+      e.preventDefault(); 
+      showToast('Please fill all required fields', 'error');
+      return;
+    }
+  });
+
+  // 6. SUCCESS MESSAGES (Django messages ഉണ്ടെങ്കിൽ)
+  window.onload = function() {
+    {% if messages %}
+      {% for message in messages %}
+        showToast("{{ message }}", "success");
+        setTimeout(function() {
+          window.location.href = "{% url 'blog' %}";
+        }, 1000);
+      {% endfor %}
+    {% endif %}
+  };
+</script>
+
+</body>
+</html>

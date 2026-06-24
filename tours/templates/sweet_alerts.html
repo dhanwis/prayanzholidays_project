@@ -1,0 +1,62 @@
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+  // 1. സാധാരണ മെസ്സേജുകൾ കാണിക്കാൻ (Success/Error)
+  function showAlert(title, text, icon = 'success') {
+      Swal.fire({
+          title: title,
+          text: text,
+          icon: icon,
+          confirmButtonColor: '#2dce89', // നിന്റെ ആ പച്ച നിറം
+          confirmButtonText: 'OK',
+          buttonsStyling: true,
+          customClass: {
+              popup: 'rounded-popup'
+          }
+      });
+  }
+
+  // 2. നീ ചോദിച്ച ആ ഭംഗിയുള്ള ഡിലീറ്റ് അലർട്ട് (Confirm Action)
+  function confirmAction(title, text, callback) {
+      Swal.fire({
+          title: title,
+          text: text,
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#ef4444', // നിന്റെ റെഡ് ഡിലീറ്റ് ബട്ടൺ
+          cancelButtonColor: '#e2e8f0', // ലൈറ്റ് ഗ്രേ ക്യാൻസൽ ബട്ടൺ
+          confirmButtonText: 'Yes, Delete!',
+          cancelButtonText: 'Cancel',
+          reverseButtons: true, // ക്യാൻസൽ ബട്ടൺ ഇടത് വശത്ത് വരാൻ
+          padding: '2rem',
+          color: '#1e3a5f',
+          iconColor: '#ef4444',
+          background: '#ffffff',
+          borderRadius: '20px'
+      }).then((result) => {
+          if (result.isConfirmed) {
+              callback();
+          }
+      });
+  }
+</script>
+
+<style>
+  /* അലർട്ട് ബോക്സിന് നല്ലൊരു ഫിനിഷിംഗ് നൽകാൻ */
+  .swal2-popup {
+    font-family: 'Inter', sans-serif !important;
+    border-radius: 20px !important;
+  }
+  .swal2-title {
+    font-size: 1.2rem !important;
+    font-weight: 700 !important;
+  }
+  .swal2-confirm, .swal2-cancel {
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    padding: 10px 25px !important;
+  }
+  .swal2-cancel {
+    color: #64748b !important; /* ക്യാൻസൽ ബട്ടണിലെ ടെക്സ്റ്റ് കളർ */
+  }
+</style>

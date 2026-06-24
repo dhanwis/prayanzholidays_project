@@ -1,0 +1,124 @@
+ {% extends 'user/base.html' %}
+ {% load static %}
+<head>
+  
+     {% block title %}
+       <title>Flight Tickets</title>
+    {% endblock %}
+   
+</head>
+
+{% block content %}
+    <!-- scroll top -->
+    <div class="circle-container">
+        <svg class="circle-progress svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </div>
+    
+   <!-- Login Modal -->
+    <div class="modal login-modal" id="user-login" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-clode-btn" data-bs-dismiss="modal"></div>
+                <div class="modal-header">
+                    <img src="{% static 'assets/image/card-img/login-modal-header-img.jpg'%}" alt="" />
+                </div>
+                <div class="modal-body">
+                    <div class="login-registration-form">
+                        <div class="form-title">
+                            <h2>Sign in to continue</h2>
+                            <p>Enter your email address for Login.</p>
+                        </div>
+                        <form>
+                            <div class="form-inner mb-20">
+                                <input type="text" placeholder="User name or Email *" />
+                            </div>
+                            <div class="form-inner mb-20">
+                                <input type="password" placeholder="Type your password*" id="password" class="form-control"/>
+                                <i class="toggle-password bi bi-eye-slash"></i>
+                            </div>
+                            
+                            <button type="submit" class="login-btn mb-25">Sign In</button>
+                            <div class="divider">
+                                <span>or</span>
+                            </div>
+                            <a href="#" class="google-login-btn">
+                                <div class="icon">
+                                    <img src="{% static 'assets/image/svg/google-icon.svg'%}" alt="" />
+                                </div>
+                                Sign in with Google
+                            </a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- breadcrumb-section start -->
+    <div class="breadcrumb-section mb-120" style="background-image: url('{% static 'assets/image/banner-img/flightone.jpeg'%}'); background-position: center; height: 550px;">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="banner-content">
+                        <h1 style="margin-top: 100px;">Flight Tickets</h1>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- breadcrumb-section end -->
+
+    <!--Package Grid section start -->
+    
+    <!-- custom flight content section (no cards) -->
+     <div class="flight-content-section mb-120" style="font-weight: 500;">
+        <div class="container">
+            <div class="content-wrapper">
+                <div class="flight-icon">
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke="#F38035" stroke-width="1.5" fill="white"/>
+                        <path d="M12 22V12" stroke="#F38035" stroke-width="1.5"/>
+                        <path d="M9 10.5l3-1.5 3 1.5" stroke="#F38035" stroke-width="1.5"/>
+                        <circle cx="12" cy="12" r="2" stroke="#F38035" stroke-width="1.5"/>
+                    </svg>
+                </div>
+                <h2 style="margin-top: 18px; text-align: justify;">The best seat to anywhere, at the right price</h2>
+                <p style="margin-top: 18px; text-align: justify;">Booking the perfect flight is an essential part of any travel experience, and our flight ticketing service is designed to make it effortless and reliable. Whether you are planning a quick domestic trip, an international vacation, or organizing travel for a corporate group, we ensure you get the best options tailored to your needs.</p>
+                <p style="margin-top: 18px; text-align: justify;">Finding the right flight is not just about securing the lowest fare—it’s about choosing the right route, airline, and schedule that fits your journey comfortably. Our experienced team carefully compares multiple airlines and travel options to provide you with the ideal balance of price, convenience, and flexibility. From solo travelers to families and large groups, we handle every booking with precision and care.</p>
+                <p style="margin-top: 18px; text-align: justify;">We offer comprehensive domestic flight bookings across all major Indian carriers, including connections to Tier-2 and regional cities. For international travel, we provide access to economy, business, and first-class tickets across leading global airlines and alliances, ensuring comfort and value at every level.</p>
+                <p style="margin-top: 18px; text-align: justify;">For corporate clients and group travel, including MICE bookings, we arrange block seats and negotiate special fares to suit your budget and schedule. We also specialize in multi-city itineraries, handling complex travel plans with stopovers and open-jaw tickets, ensuring a seamless journey from start to finish.</p>
+                <p style="margin-top: 18px; text-align: justify;">With our dedicated support and attention to detail, you can travel with confidence, knowing your flight arrangements are in expert hands.</p>
+
+<p style="margin-top: 18px; text-align: justify;">You pick the destination — we’ll find the best way to get you there.✈️🌍</p>
+            </div>
+        </div>
+    </div>
+    <!--Package Grid section end -->
+    <!--  Main jQuery  -->
+    <script data-cfasync="false" src="../../../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+    <script src="{% static 'assets/js/jquery-3.7.1.min.js'%}"></script>
+    <!-- Popper and Bootstrap JS -->
+    <script src="{% static 'assets/js/popper.min.js'%}"></script>
+    <script src="{% static 'assets/js/bootstrap.min.js'%}"></script>
+    <!-- Swiper slider JS -->
+    <!-- Counterup JS -->
+    <script src="{% static 'assets/js/jquery.counterup.min.js'%}"></script>
+    <script src="{% static 'assets/js/waypoints.min.js'%}"></script>
+    <!-- swiper -->
+    <script src="{% static 'assets/js/swiper-bundle.min.js'%}"></script>
+    <script src="{% static 'assets/js/jquery.fancybox.min.js'%}"></script>
+    <script src="{% static 'assets/js/jquery.nice-select.min.js'%}"></script>
+    <script src="{% static 'assets/js/moment.min.js'%}"></script>
+    <script src="{% static 'assets/js/daterangepicker.min.js'%}"></script>
+    <script src="{% static 'assets/js/select2.min.js'%}"></script>
+
+    <!-- Wow  JS -->
+    <script src="{% static 'assets/js/wow.min.js'%}"></script>
+    <!-- GSAP  JS -->
+    <script src="{% static 'assets/js/gsap.min.js'%}"></script>
+    <script src="{% static 'assets/js/main.js'%}"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"8ab53ca94b974dbea2134a7ffba9765a","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+ {% extends 'user/base.html' %}
+ {% load static %}
+<head>
+  
+     {% block title %}
+       <title>Forex Page</title>
+    {% endblock %}
+   
+</head>
+
+{% block content %}
+    <!-- Hero Section -->
+    <!-- ================= BREADCRUMB ================= -->
+<div class="breadcrumb-section mb-120" style="background-image: url('{% static 'assets/image/banner-img/currencynew.jpeg'%}'); background-position: center; height: 550px;">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="banner-content">
+                        <h1 style="margin-top: 100px;">Forex</h1>
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<!-- custom flight content section (no cards) -->
+   <div class="flight-content-section mb-120" style="font-weight: 500;">
+        <div class="container">
+            <div class="content-wrapper">
+                <div class="flight-icon">
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke="#F38035" stroke-width="1.5" fill="white"/>
+                        <path d="M12 22V12" stroke="#F38035" stroke-width="1.5"/>
+                        <path d="M9 10.5l3-1.5 3 1.5" stroke="#F38035" stroke-width="1.5"/>
+                        <circle cx="12" cy="12" r="2" stroke="#F38035" stroke-width="1.5"/>
+                    </svg>
+                </div>
+                <h2 style="margin-top: 18px; text-align: justify;">Carry the right currency, always</h2>
+                <p style="margin-top: 18px; text-align: justify;">Managing your travel money efficiently is just as important as planning your journey. Our forex services are designed to ensure you have the right currency at the right time, with complete convenience and peace of mind. Whether you’re traveling for leisure, business, or study, we provide reliable and secure currency exchange solutions tailored to your destination.</p>
+                <p style="margin-top: 18px; text-align: justify;">Getting the best value for your money is essential before you step on the plane. Our team offers competitive exchange rates with full transparency, so you always know exactly what you’re paying for. There are no hidden charges or last-minute surprises—just clear, real-time pricing that helps you make informed decisions.</p>
+                <p style="margin-top: 18px; text-align: justify;">We provide a wide range of foreign currencies, including both major and less commonly available ones, ensuring you are well-prepared no matter where you’re headed. In addition to cash, we also offer prepaid multi-currency forex cards, which are a safer and more convenient way to carry money abroad. These cards allow easy transactions, better control over spending, and protection against currency fluctuations</p>
+                <p style="margin-top: 18px; text-align: justify;">Our forex solutions are ideal for individual travelers, families, and corporate clients alike. With expert guidance and quick processing, we make sure your currency needs are handled smoothly and efficiently.</p>
+                <p style="margin-top: 18px; text-align: justify;">Travel with confidence, knowing your finances are well managed. With our trusted forex services, you can focus on enjoying your journey while we take care of the rest.</p>
+                <p style="margin-top: 18px; text-align: justify;">Travel light, spend smart.🌍✈️</p>
+            </div>
+        </div>
+    </div>
+    <script data-cfasync="false" src="../../../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+    <script src="{% static 'assets/js/jquery-3.7.1.min.js'%}"></script>
+    <!-- Popper and Bootstrap JS -->
+    <script src="{% static 'assets/js/popper.min.js'%}"></script>
+    <script src="{% static 'assets/js/bootstrap.min.js'%}"></script>
+    <!-- Swiper slider JS -->
+    <!-- Counterup JS -->
+    <script src="{% static 'assets/js/jquery.counterup.min.js'%}"></script>
+    <script src="{% static 'assets/js/waypoints.min.js'%}"></script>
+    <!-- swiper -->
+    <script src="{% static 'assets/js/swiper-bundle.min.js'%}"></script>
+    <script src="{% static 'assets/js/jquery.fancybox.min.js'%}"></script>
+    <script src="{% static 'assets/js/jquery.nice-select.min.js'%}"></script>
+    <script src="{% static 'assets/js/moment.min.js'%}"></script>
+    <script src="{% static 'assets/js/daterangepicker.min.js'%}"></script>
+    <script src="{% static 'assets/js/select2.min.js'%}"></script>
+
+    <!-- Wow  JS -->
+    <script src="{% static 'assets/js/wow.min.js'%}"></script>
+    <!-- GSAP  JS -->
+    <script src="{% static 'assets/js/gsap.min.js'%}"></script>
+    <script src="{% static 'assets/js/main.js'%}"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"8ab53ca94b974dbea2134a7ffba9765a","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+
+{% endblock %}

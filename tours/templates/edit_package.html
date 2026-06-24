@@ -1,0 +1,1108 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Package | PRAYANZ</title>
+
+  {% load static %}
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f4f8;
+      color: #1e293b;
+    }
+
+    /* Dashboard Layout */
+    .dashboard {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ========== SIDEBAR - DARK BLUE ========== */
+    .sidebar {
+      width: 280px;
+      background: #1e3a5f;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 100;
+      transition: all 0.3s ease;
+      box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar-brand {
+      padding: 2rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 1.5rem;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      background: #2dce89;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-icon i {
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    .brand-text h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .brand-text p {
+      font-size: 0.7rem;
+      opacity: 0.8;
+      margin: 0;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 0 1rem;
+    }
+
+    .nav-item {
+      list-style: none;
+      margin-bottom: 0.5rem;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0.8rem 1rem;
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-link i {
+      width: 22px;
+      font-size: 1rem;
+    }
+
+    .nav-link:hover {
+      background: rgba(45, 206, 137, 0.2);
+      color: #2dce89;
+      transform: translateX(5px);
+    }
+
+    .nav-link.active {
+      background: #2dce89;
+      color: #1e3a5f;
+      box-shadow: 0 4px 12px rgba(45, 206, 137, 0.3);
+    }
+
+    .nav-link.active i {
+      color: #1e3a5f;
+    }
+
+    .sidebar-footer {
+      padding: 1.2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1rem;
+    }
+
+    .user-avatar {
+      width: 45px;
+      height: 45px;
+      background: rgba(45, 206, 137, 0.2);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-avatar i {
+      font-size: 1.3rem;
+      color: #2dce89;
+    }
+
+    .user-details h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .user-details p {
+      font-size: 0.7rem;
+      opacity: 0.8;
+    }
+
+    .logout-btn {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.7rem;
+      border-radius: 12px;
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .logout-btn:hover {
+      background: #ef4444;
+      border-color: #ef4444;
+      transform: translateY(-2px);
+    }
+
+    /* ========== MAIN CONTENT ========== */
+    .main-content {
+      flex: 1;
+      margin-left: 280px;
+      padding: 1.8rem;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      background: white;
+      padding: 1rem 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      color: #1e3a5f;
+      cursor: pointer;
+    }
+
+    .page-title h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #1e3a5f;
+    }
+
+    .date-badge {
+      background: #e8f5e9;
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #2dce89;
+    }
+
+    /* Form Card */
+    .form-card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      max-width: 800px;
+    }
+
+    .form-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.8rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .form-header-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-header-icon i {
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    .form-header-text h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1e3a5f;
+      margin-bottom: 0.2rem;
+    }
+
+    .form-header-text p {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    /* Form Styles */
+    .package-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1e3a5f;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-group label i {
+      color: #fbbf24;
+      font-size: 0.8rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 0.8rem 1rem;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s ease;
+      background: #fefef8;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.1);
+      background: white;
+    }
+
+    .form-group input:hover,
+    .form-group textarea:hover,
+    .form-group select:hover {
+      border-color: #fbbf24;
+    }
+
+    /* File Input Styling */
+    .form-group input[type="file"] {
+      padding: 0.6rem;
+      background: #fefef8;
+    }
+
+    .form-group input[type="file"]::-webkit-file-upload-button {
+      background: #fbbf24;
+      color: #1e3a5f;
+      border: none;
+      padding: 0.4rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-right: 1rem;
+      font-weight: 500;
+    }
+
+    .form-group input[type="file"]::-webkit-file-upload-button:hover {
+      background: #f59e0b;
+    }
+
+    /* Current Image Preview */
+    .current-image {
+      background: #f8fafc;
+      padding: 1rem;
+      border-radius: 12px;
+      margin-top: 0.5rem;
+    }
+
+    .current-image p {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-bottom: 0.5rem;
+    }
+
+    .current-image img {
+      max-width: 200px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .btn-update {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #1e3a5f;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-update:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+    }
+
+    .btn-back {
+      background: #f1f5f9;
+      color: #64748b;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-back:hover {
+      background: #e2e8f0;
+      transform: translateY(-2px);
+      color: #475569;
+    }
+
+    /* Django Form Styles */
+    .package-form input[type="text"],
+    .package-form input[type="number"],
+    .package-form input[type="email"],
+    .package-form input[type="password"],
+    .package-form textarea,
+    .package-form select {
+      width: 100%;
+    }
+
+    .errorlist {
+      color: #ef4444;
+      font-size: 0.75rem;
+      list-style: none;
+      margin-top: 0.3rem;
+    }
+
+    .helptext {
+      font-size: 0.7rem;
+      color: #64748b;
+      margin-top: 0.3rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.active {
+        transform: translateX(0);
+      }
+      .main-content {
+        margin-left: 0;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .form-card {
+        padding: 1.5rem;
+      }
+      .form-actions {
+        flex-direction: column;
+      }
+      .btn-update, .btn-back {
+        justify-content: center;
+      }
+      .current-image img {
+        max-width: 100%;
+      }
+    }
+
+ /* Upload Area Styling (Add Package-ൽ ഉള്ളത് പോലെ) */
+.upload-area {
+    border: 2px dashed #cbd5e1;
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #f8fafc;
+    margin-bottom: 20px;
+}
+
+.upload-area:hover {
+    border-color: #2dce89;
+    background: #f0fdf4;
+}
+
+.upload-icon {
+    font-size: 2.8rem;
+    color: #2dce89;
+    margin-bottom: 15px;
+}
+
+.upload-area h4 {
+    font-size: 1.1rem;
+    color: #1e3a5f;
+    margin-bottom: 5px;
+}
+
+.upload-area p {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.file-input {
+    display: none;
+}
+
+/* Preview Section Styling */
+.preview-section {
+    margin-top: 20px;
+    padding: 15px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 15px;
+    margin-top: 10px;
+}
+
+/* Preview Item & Delete Button */
+.preview-item {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1; /* സ്ക്വയർ ഷേപ്പ് കിട്ടാൻ */
+    border-radius: 10px;
+    overflow: visible; /* 'X' ബട്ടൺ പുറത്തേക്ക് വരാൻ */
+}
+
+.preview-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1.5px solid #e2e8f0;
+}
+
+/* ആ ചുവന്ന 'X' ബട്ടൺ (Add Package-ലെ പോലെ) */
+.remove-preview {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    z-index: 10;
+    transition: transform 0.2s;
+}
+
+.remove-preview:hover {
+    transform: scale(1.1);
+    background: #dc2626;
+}
+
+.custom-feature {
+  display: flex;
+  flex-wrap: nowrap;   /* ❗ keep everything in one line */
+  gap: 15px;
+  padding: 0;
+  overflow-x: auto;    /* ❗ scroll if screen is small */
+}
+
+.custom-feature .single-feature {
+  list-style: none;
+  flex: 0 0 auto;      /* ❗ prevent shrinking */
+}
+
+/* Fixed Save Button */
+.fixed-save-btn {
+  position: fixed;
+  top: 20px;
+  right: 30px;
+  z-index: 999;
+   background: linear-gradient(135deg, #fbbf24, #f59e0b);
+   color: #1e3a5f;
+  border: none;
+  padding: 0.9rem 1.6rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: 0.3s;
+}
+
+.fixed-save-btn:hover {
+  transform: translateY(-2px);
+}
+  </style>
+</head>
+<body>
+
+<div class="dashboard">
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">
+        <div class="brand-icon">
+          <i class="fas fa-compass"></i>
+        </div>
+        <div class="brand-text">
+          <h2>PRAYANZ</h2>
+          <p>Tour Management</p>
+        </div>
+      </div>
+    </div>
+
+    <ul class="sidebar-nav">
+      <li class="nav-item">
+        <a href="/prayanzAd/" class="nav-link active">
+          <i class="fas fa-chart-line"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/package_list/" class="nav-link">
+          <i class="fas fa-box"></i>
+          <span>Packages</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/categories/" class="nav-link">
+          <i class="fas fa-tags"></i>
+          <span>Categories</span>
+
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/gallery/" class="nav-link">
+          <i class="fas fa-images"></i>
+          <span>Gallery</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/blog/" class="nav-link">
+          <i class="fas fa-box"></i>
+          <span>Blog</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/destination_list/" class="nav-link">
+          <i class="fas fa-location-dot"></i>
+          <span>Destination</span>
+        </a>
+      </li>
+
+      <!--<li class="nav-item">-->
+      <!--  <a href="/days_list/" class="nav-link">-->
+      <!--    <i class="fas fa-box"></i>-->
+      <!--    <span>Days</span>-->
+      <!--  </a>-->
+      <!--</li>-->
+    </ul>
+
+    <div class="sidebar-footer">
+      {% if user.is_authenticated %}
+      <div class="user-info">
+        <div class="user-avatar">
+          <i class="fas fa-user-circle"></i>
+        </div>
+        <div class="user-details">
+          <h4>{{ user.username }}</h4>
+          <p>Administrator</p>
+        </div>
+      </div>
+      <form action="{% url 'logout' %}" method="POST">
+        {% csrf_token %}
+        <button type="submit" class="logout-btn">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </form>
+      {% else %}
+      <a href="/login/" style="text-decoration: none;">
+        <button class="logout-btn" style="background: #2dce89; color: #1e3a5f;">
+          <i class="fas fa-key"></i> Login
+        </button>
+      </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+      <button type="submit" form="packageForm" class="fixed-save-btn form-actions">
+  <i class="fas fa-save"></i> Update Package
+</button>
+    <div class="top-bar">
+      <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="page-title">
+        <h2>Edit Tour Package</h2>
+      </div>
+      <div class="date-badge">
+        <i class="far fa-calendar-alt"></i>
+        <script>
+          const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+          document.write(new Date().toLocaleDateString('en-US', options));
+        </script>
+      </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card">
+      <div class="form-header">
+        <div class="form-header-icon">
+          <i class="fas fa-edit"></i>
+        </div>
+        <div class="form-header-text">
+          <h3>Edit Tour Package</h3>
+          <p>Update the package details below</p>
+        </div>
+      </div>
+
+      <form method="POST" enctype="multipart/form-data" class="package-form" id="packageForm">
+        {% csrf_token %}
+
+        {{form.media}}
+           
+        
+        {% for field in form %}
+        <div class="form-group">
+          <label for="{{ field.id_for_label }}">
+            <i class="fas fa-pen"></i>
+            {{ field.label }}
+          </label>
+          {{ field }}
+          {% if field.help_text %}
+            <div class="helptext">{{ field.help_text }}</div>
+          {% endif %}
+          {% if field.errors %}
+            <ul class="errorlist">
+              {% for error in field.errors %}
+                <li>{{ error }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+        {% endfor %}
+
+
+        <!-- Days Formset Section -->
+<div class="form-group">
+  <label>
+    <i class="fas fa-calendar-day"></i>
+    Itinerary Days
+  </label>
+  
+  {{ day_formset.management_form }}
+  
+  <div id="days-container">
+    {% for day_form in day_formset %}
+      <div class="day-form" style="border:1px solid #e2e8f0; border-radius:12px; padding:2.5rem; margin-bottom:1rem; background:#f8fafc;">
+        {{ day_form.id }}
+        {% if day_formset.can_delete %}
+          <div style="display:none;">{{ day_form.DELETE }}</div>
+        {% endif %}
+        
+        <div class="form-group">
+          <label><i class="fas fa-sun"></i> Day</label>
+          {{ day_form.day }}
+          {{ day_form.day.errors }}
+        </div>
+        
+        <div class="form-group">
+          <label><i class="fas fa-heading"></i> Title</label>
+          {{ day_form.title }}
+          {{ day_form.title.errors }}
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-align-left"></i> Description</label>
+          {{ day_form.desc }}
+          {{ day_form.desc.errors }}
+        </div>
+
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" class="btn-remove-day" style="background:#fee2e2; color:#dc2626; border:none; padding:0.4rem 0.8rem; border-radius:8px; font-size:0.8rem; cursor:pointer;">
+            <i class="fas fa-trash"></i> Remove
+          </button>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <button type="button" id="add-day-btn" style="background:#e0f2fe; color:#0369a1; border:1px dashed #0ea5e9; padding:0.7rem; border-radius:12px; width:100%; font-weight:600; cursor:pointer; margin-top:0.5rem;">
+    <i class="fas fa-plus"></i> Add Another Day
+  </button>
+</div>
+
+<!-- Hidden empty form template for cloning -->
+<div id="empty-day-form" style="display:none;">
+  <div class="day-form" style="border:1px solid #e2e8f0; border-radius:12px; padding:1rem; margin-bottom:1rem; background:#f8fafc;">
+    {{ day_formset.empty_form.id }}
+    <div style="display:none;">{{ day_formset.empty_form.DELETE }}</div>
+    
+    <div class="form-group">
+      <label><i class="fas fa-sun"></i> Day</label>
+      {{ day_formset.empty_form.day }}
+    </div>
+    
+    <div class="form-group">
+      <label><i class="fas fa-heading"></i> Title</label>
+      {{ day_formset.empty_form.title }}
+    </div>
+
+    <div class="form-group">
+      <label><i class="fas fa-align-left"></i> Description</label>
+      {{ day_formset.empty_form.desc }}
+    </div>
+
+    <div style="display:flex; justify-content:flex-end;">
+      <button type="button" class="btn-remove-day" style="background:#fee2e2; color:#dc2626; border:none; padding:0.4rem 0.8rem; border-radius:8px; font-size:0.8rem; cursor:pointer;">
+        <i class="fas fa-trash"></i> Remove
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="form-group">
+  <label>
+    <i class="fas fa-list"></i>
+    Package Features
+  </label>
+
+  <ul class="feature-area-wrap custom-feature">
+    
+    <li class="single-feature">
+      <label>
+        <input type="checkbox" name="features" value="meals" {% if 'meals' in package.features %}checked{% endif %}>
+        <div class="icon one">
+          <i class="fa fa-2x fa-cutlery"></i>
+        </div>
+        <div class="content">
+          <span>Meals</span>
+        </div>
+      </label>
+    </li>
+
+    <li class="single-feature">
+      <label>
+        <input type="checkbox" name="features" value="stay" {% if 'stay' in package.features %}checked{% endif %}>
+        <div class="icon two">
+          <i class="fa fa-2x fa-bed"></i>
+        </div>
+        <div class="content">
+          <span>Stay</span>
+        </div>
+      </label>
+    </li>
+
+    <li class="single-feature">
+      <label>
+        <input type="checkbox" name="features" value="tour" {% if 'tour' in package.features %}checked{% endif %}>
+        <div class="icon three">
+          <i class="fa fa-2x fa-binoculars"></i>
+        </div>
+        <div class="content">
+          <span>Tour</span>
+        </div>
+      </label>
+    </li>
+
+    <li class="single-feature">
+      <label>
+        <input type="checkbox" name="features" value="transfer" {% if 'transfer' in package.features %}checked{% endif %}>
+        <div class="icon four">
+          <i class="fa fa-2x fa-bus"></i>
+        </div>
+        <div class="content">
+          <span>Transfer</span>
+        </div>
+      </label>
+    </li>
+
+    <li class="single-feature">
+      <label>
+        <input type="checkbox" name="features" value="boat"{% if 'boat' in package.features %}checked{% endif %}>
+        <div class="icon four">
+          <i class="fa fa-2x fa-ship"></i>
+        </div>
+        <div class="content">
+          <span>Boat</span>
+        </div>
+      </label>
+    </li>
+
+  </ul>
+</div>
+
+   <div class="form-group">
+    <label><i class="fas fa-images"></i> Package Gallery</label>
+
+    <div class="upload-area" id="uploadArea">
+        <div class="upload-icon">
+            <i class="fas fa-cloud-upload-alt"></i>
+        </div>
+        <h4>Click here to select images</h4>
+        <p>Upload multiple images for this package</p>
+        <input type="file" name="images" id="fileInput" multiple accept="image/*" class="file-input">
+    </div>
+
+    <div class="preview-section" id="previewSection">
+        <div class="preview-title" style="margin-bottom: 10px; font-weight: 600; font-size: 0.9rem;">
+            <i class="fas fa-images"></i> Gallery Images
+        </div>
+        <div id="main-preview-grid" class="preview-grid">
+            
+            {% if package.images.all %}
+                {% for img in package.images.all %}
+                <div class="preview-item" id="old-img-{{ img.id }}">
+                    <img src="{{ img.image.url }}" class="preview-image">
+                    <button type="button" class="remove-preview" onclick="removeOldImage('{{ img.id }}')">×</button>
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            </div>
+    </div>
+
+    <input type="hidden" name="delete_images" id="delete-ids">
+</div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-update">
+            <i class="fas fa-save"></i> Update Package
+          </button>
+          <a href="{% url 'package_list' %}" class="btn-back">
+            <i class="fas fa-arrow-left"></i> Back to Packages
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const sidebar = document.getElementById('sidebar');
+
+  if (menuToggle) {
+    menuToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('active');
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (window.innerWidth <= 768) {
+      if (sidebar && !sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+        sidebar.classList.remove('active');
+      }
+    }
+  });
+</script>
+
+<script>
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('fileInput');
+    const previewGrid = document.getElementById('main-preview-grid');
+    
+    let selectedFiles = []; // പുതുതായി സെലക്ട് ചെയ്യുന്ന ഫയലുകൾ
+    let deleteIds = [];     // ഡിലീറ്റ് ചെയ്യേണ്ട പഴയ ഫയലുകളുടെ ID
+
+    // 1. പഴയ ഫോട്ടോകൾ കളയാൻ
+    function removeOldImage(imgId) {
+        deleteIds.push(imgId);
+        document.getElementById('delete-ids').value = deleteIds.join(',');
+        document.getElementById('old-img-' + imgId).remove();
+    }
+
+    // 2. അപ്‌ലോഡ് ഏരിയ ക്ലിക്ക് ചെയ്യുമ്പോൾ
+    uploadArea.addEventListener('click', () => fileInput.click());
+
+    // 3. ഫയൽ സെലക്ട് ചെയ്യുമ്പോൾ
+    fileInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files);
+        selectedFiles = [...selectedFiles, ...files];
+        refreshNewPreviews();
+    });
+
+    // 4. പുതിയ പ്രിവ്യൂകൾ മാത്രം റിഫ്രഷ് ചെയ്യാൻ
+    function refreshNewPreviews() {
+        // നിലവിലുള്ള പുതിയ പ്രിവ്യൂകൾ മാത്രം മാറ്റുക (പഴയവ നിലനിർത്തുക)
+        const newItems = previewGrid.querySelectorAll('.new-preview-item');
+        newItems.forEach(item => item.remove());
+
+        selectedFiles.forEach((file, index) => {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const div = document.createElement('div');
+                div.className = "preview-item new-preview-item";
+                div.innerHTML = `
+                    <img src="${e.target.result}" class="preview-image">
+                    <button type="button" class="remove-preview" onclick="removeNewImage(${index})">×</button>
+                `;
+                previewGrid.appendChild(div);
+            };
+            reader.readAsDataURL(file);
+        });
+        updateInput();
+    }
+
+    // 5. പുതിയ ഫോട്ടോകൾ പ്രിവ്യൂവിൽ നിന്ന് കളയാൻ
+    function removeNewImage(index) {
+        selectedFiles.splice(index, 1);
+        refreshNewPreviews();
+    }
+
+    // 6. ഫയൽ ഇൻപുട്ട് അപ്ഡേറ്റ് ചെയ്യാൻ (Django-ലേക്ക് അയക്കാൻ)
+    function updateInput() {
+        const dt = new DataTransfer();
+        selectedFiles.forEach(file => dt.items.add(file));
+        fileInput.files = dt.files;
+    }
+</script>
+
+<script>
+// Day formset dynamic add/remove
+document.addEventListener('DOMContentLoaded', function() {
+    const container = document.getElementById('days-container');
+    const addBtn = document.getElementById('add-day-btn');
+    const emptyFormHtml = document.getElementById('empty-day-form').innerHTML;
+    const totalFormsInput = document.querySelector('#id_days-TOTAL_FORMS'); // name = formset_prefix-TOTAL_FORMS
+    
+    let formCount = parseInt(totalFormsInput.value);
+
+    // Add new day form
+    addBtn.addEventListener('click', function() {
+        let newForm = emptyFormHtml.replace(/__prefix__/g, formCount);
+        container.insertAdjacentHTML('beforeend', newForm);
+        
+        // Init CKEditor for the new textarea
+        const newTextareas = container.querySelectorAll('.django_ckeditor_5');
+        const lastTextarea = newTextareas[newTextareas.length - 1];
+        
+        if (window.ClassicEditor && lastTextarea) {
+            ClassicEditor.create(lastTextarea, JSON.parse(lastTextarea.getAttribute('data-config')))
+                .catch(error => console.error(error));
+        }
+        
+        formCount++;
+        totalFormsInput.value = formCount;
+    });
+
+    // Remove day form - use event delegation
+    container.addEventListener('click', function(e) {
+        if (e.target.closest('.btn-remove-day')) {
+            const dayForm = e.target.closest('.day-form');
+            const deleteCheckbox = dayForm.querySelector('input[type="checkbox"][name$="-DELETE"]');
+            
+            if (deleteCheckbox) {
+                // Existing object: just tick DELETE and hide it
+                deleteCheckbox.checked = true;
+                dayForm.style.display = 'none';
+            } else {
+                // New unsaved form: remove from DOM and decrease TOTAL_FORMS
+                dayForm.remove();
+                formCount--;
+                totalFormsInput.value = formCount;
+                updateFormIndexes();
+            }
+        }
+    });
+
+    // Re-index forms after removing a new form so Django doesn't get confused
+    function updateFormIndexes() {
+        const forms = container.querySelectorAll('.day-form');
+        forms.forEach((form, index) => {
+            form.querySelectorAll('input, textarea, select, label').forEach(el => {
+                updateElementIndex(el, 'id', index);
+                updateElementIndex(el, 'name', index);
+                updateElementIndex(el, 'for', index);
+            });
+        });
+    }
+
+    function updateElementIndex(el, attr, newIndex) {
+        if (el.hasAttribute(attr)) {
+            el.setAttribute(attr, el.getAttribute(attr).replace(/days-\d+-/, `days-${newIndex}-`));
+        }
+    }
+});
+</script> 
+
+</body>
+</html>

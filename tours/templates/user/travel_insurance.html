@@ -1,0 +1,144 @@
+ {% extends 'user/base.html' %}
+ {% load static %}
+ <head>
+    
+    {% block title %}
+       <title> Travel Insurance Page</title>
+    {% endblock %}
+    
+    
+  
+    
+    
+    
+</head>
+
+    {% block content %}
+    <!-- scroll top -->
+    <div class="circle-container">
+        <svg class="circle-progress svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </div>
+    
+   <!-- Login Modal -->
+    <div class="modal login-modal" id="user-login" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-clode-btn" data-bs-dismiss="modal"></div>
+                <div class="modal-header">
+                    <img src="assets/image/card-img/login-modal-header-img.jpg" alt="" />
+                </div>
+                <div class="modal-body">
+                    <div class="login-registration-form">
+                        <div class="form-title">
+                            <h2>Sign in to continue</h2>
+                            <p>Enter your email address for Login.</p>
+                        </div>
+                        <form>
+                            <div class="form-inner mb-20">
+                                <input type="text" placeholder="User name or Email *" />
+                            </div>
+                            <div class="form-inner mb-20">
+                                <input type="password" placeholder="Type your password*" id="password" class="form-control"/>
+                                <i class="toggle-password bi bi-eye-slash"></i>
+                            </div>
+                            
+                            <button type="submit" class="login-btn mb-25">Sign In</button>
+                            <div class="divider">
+                                <span>or</span>
+                            </div>
+                            <a href="#" class="google-login-btn">
+                                <div class="icon">
+                                    <img src="assets/image/svg/google-icon.svg" alt="" />
+                                </div>
+                                Sign in with Google
+                            </a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+
+   
+
+    <!-- breadcrumb-section start -->
+    <div class="breadcrumb-section mb-120" style="background-image: url('{% static 'assets/image/banner-img/travel.jpeg'%}'); background-position: center; height: 550px;">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="banner-content">
+                        <h1 style="margin-top: 100px;">Travel Insurance</h1>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- breadcrumb-section end -->
+
+    <!--Package Grid section start -->
+
+
+    
+    <!-- custom flight content section (no cards) -->
+   <div class="flight-content-section mb-120" style="font-weight: 500;">
+        <div class="container">
+            <div class="content-wrapper">
+                <div class="flight-icon">
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke="#F38035" stroke-width="1.5" fill="white"/>
+                        <path d="M12 22V12" stroke="#F38035" stroke-width="1.5"/>
+                        <path d="M9 10.5l3-1.5 3 1.5" stroke="#F38035" stroke-width="1.5"/>
+                        <circle cx="12" cy="12" r="2" stroke="#F38035" stroke-width="1.5"/>
+                    </svg>
+                </div>
+                <h2 style="margin-top: 18px; text-align: justify;">Travel Smart, Stay Protected</h2>
+                <p style="margin-top: 18px; text-align: justify;">Travel with confidence, knowing you’re covered every step of the way. Our comprehensive travel insurance plans are thoughtfully designed for individuals, families, and groups, ensuring complete protection throughout your journey. Whether you are traveling for leisure, business, or special occasions, having the right insurance can make all the difference when the unexpected happens.</p>
+                <p style="margin-top: 18px; text-align: justify;">From missed flights to medical emergencies abroad, travel is often unpredictable. That’s why we offer trusted insurance solutions that safeguard not only your health but also your travel investment—so you can enjoy peace of mind, not just a packed itinerary. Our plans provide extensive medical coverage, including emergency hospitalisation, medical evacuation, and overseas treatment expenses, ensuring you receive the care you need wherever you are.</p>
+                <p style="margin-top: 18px; text-align: justify;">In addition, our trip protection benefits cover cancellations, curtailments, baggage loss, and flight delays, helping you manage disruptions without stress. For those traveling in groups—such as corporate teams, MICE events, or family trips—we offer special rates and customized plans tailored to your specific needs.</p>
+                <p style="margin-top: 18px; text-align: justify;">With our reliable support and wide-ranging coverage, you can focus on creating memorable experiences while we take care of the uncertainties. Because every journey deserves a strong and dependable safety net.🌍✈️</p>
+            </div>
+        </div>
+    </div>
+
+   
+    
+    <!--Package Grid section end -->
+
+    
+
+   
+
+
+
+
+
+    <!--  Main jQuery  -->
+    <script data-cfasync="false" src="../../../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="assets/js/jquery-3.7.1.min.js"></script>
+    <!-- Popper and Bootstrap JS -->
+    <script src="assets/js/popper.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <!-- Swiper slider JS -->
+    <!-- Counterup JS -->
+    <script src="assets/js/jquery.counterup.min.js"></script>
+    <script src="assets/js/waypoints.min.js"></script>
+    <!-- swiper -->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <script src="assets/js/jquery.fancybox.min.js"></script>
+    <script src="assets/js/jquery.nice-select.min.js"></script>
+    <script src="assets/js/moment.min.js"></script>
+    <script src="assets/js/daterangepicker.min.js"></script>
+    <script src="assets/js/select2.min.js"></script>
+
+    <!-- Wow  JS -->
+    <script src="assets/js/wow.min.js"></script>
+    <!-- GSAP  JS -->
+    <script src="assets/js/gsap.min.js"></script>
+    <script src="assets/js/main.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"8ab53ca94b974dbea2134a7ffba9765a","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+
+{% endblock %}
